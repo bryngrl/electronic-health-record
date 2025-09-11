@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PatientController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -10,16 +11,21 @@ Route::get('/nurse-login', function () {
     return view('nurse-login');
 });
 
-Route::get('/doctor-login', function(){
+Route::get('/doctor-login', function () {
     return view('doctor-login');
 });
 
-Route::get('/admin-login', function(){
+Route::get('/admin-login', function () {
     return view('admin-login');
 });
 
-Route::get("/patient-registration", function(){
+Route::get("/patient-registration", function () {
     return view('patient-registration');
 });
 
 
+
+
+// CRUD routes for patients
+
+Route::resource('patients', PatientController::class);
